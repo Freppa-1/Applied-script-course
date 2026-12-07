@@ -1,5 +1,27 @@
 #!/usr/bin/env python3
 import subprocess
+import getpass
+import platform
+from datetime import datetime
+
+
+def print_banner():
+    username = getpass.getuser()
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    try:
+        distro = platform.freedesktop_os_release()["PRETTY_NAME"]
+    except OSError:
+        distro = "Okänd distribution"
+
+    title = "Välkommen till mitt RECON-skript för Linux-miljö"
+    details = f"Körs av: {username} | Distribution: {distro} | Datum: {timestamp}"
+    border = "*" * (max(len(title), len(details)) + 4)
+
+    print(border)
+    print(f"  {title}")
+    print(f"  {details}")
+    print(border)
 
 
 def print_section(title, command):
@@ -24,7 +46,7 @@ def print_section(title, command):
     output = result.stdout.rstrip()
     print(output or "(no output)")
 
-
+print_banner()
 print_section("Hostname", ["hostname"])
 print_section("Current directory", ["pwd"])
 print_section("Operating system", ["cat", "/etc/os-release"])
