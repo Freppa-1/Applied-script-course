@@ -5,7 +5,7 @@ import platform
 from datetime import datetime
 import os 
 
-
+#Banner i början av skriptet
 def print_banner():
     username = getpass.getuser()
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -24,7 +24,7 @@ def print_banner():
     print(f"  {details}")
     print(border)
 
-
+#Omgjord version på run.subprocess som hanterar fel och skriver ut relevant information
 def print_section(title, command):
     print(f"\n=== {title} ===")
 
@@ -47,6 +47,7 @@ def print_section(title, command):
     output = result.stdout.rstrip()
     print(output or "(no output)")
 
+#Alla bash kommandon som körs i skriptet
 print_banner()
 print_section("Hostname", ["hostname"])
 print_section("Current directory", ["pwd"])
@@ -96,6 +97,8 @@ except PermissionError:
     print_section("Sudoers", ["sudo", "cat", "/etc/sudoers"])
 except Exception as e:
     print(f"Error att hämta sudoers: {e}")
+
+#Rensar bash loggar i ./bash_history och minnet
 
 subprocess.run("cat /dev/null > ~/.bash_history && history -c", shell=True, executable="/bin/bash",)
 os._exit(0)
