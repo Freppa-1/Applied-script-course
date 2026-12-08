@@ -4,7 +4,7 @@ En övning i kursen Applied-script på Frans Schartau Handelsinstitut. Syftet ä
 
 ## Lösenordspolicy
 
-`safe-hash.py` genererar 10 slumpmässiga testlösenord med Pythons `secrets`-modul. Varje lösenord består av 11 siffror (0–9) och kan börja med noll.
+`safe-hash.py` genererar 10 slumpmässiga testlösenord med Pythons `secrets`-modul. Varje lösenord består av 10 siffror (0–9) och kan börja med noll.
 
 ## Filer
 
