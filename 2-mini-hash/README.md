@@ -11,3 +11,6 @@ En övning i kursen Applied-script på Frans Schartau Handelsinstitut. Syftet ä
 - `safe-hash.py` genererar lösenorden och skriver ut ett MD5-hashvärde per rad.
 - `my_passwords.txt` innehåller hashvärdena som används som testdata.
 - `crack-hash.sh` kör Hashcat och visar vilka hashvärden som fick en matchning.
+
+Knäckte alla dina lösenord under 10min, försök hårdade nästa gång >:) 
+![pwned](pwned.png)
