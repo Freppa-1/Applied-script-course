@@ -1,5 +1,7 @@
 import platform 
 import hashlib
+import time
+import pathlib
 
 
 system = platform.system()
@@ -23,12 +25,25 @@ sha256_hash = hashlib.sha256(eicar_str.encode("utf-8")).hexdigest()
 print(f"[*] EICAR SHA-256 : {sha256_hash}")
 print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 
-file = open("AV-TEST-NOT-DANGEROUS.", "W")
-with open(file) as f:
-    file.write(eicar_str)
-print("Eicar-string fil skapad")
+time.sleep(3)
 
+with open("AV-TEST-NOT-DANGEROUS.txt", "wb") as file:
+    file.write(eicar_str.encode("ascii"))
+print("EICAR-fil skapad")
+
+# Create the EICAR file
+with open("AV-TEST-NOT-DANGEROUS.txt", "wb") as file:
+    file.write(eicar_str.encode("ascii"))
+
+print("EICAR-fil skapad")
+
+# Read the EICAR file
+try:
+    with open("AV-TEST-NOT-DANGEROUS.txt", "rb") as file:
+        file.read()
+
+except OSError as e:
+    print(f"File access failed: {e}")
+
+print(f"EICAR length: {len(eicar_str)}")
           
-
-
-
