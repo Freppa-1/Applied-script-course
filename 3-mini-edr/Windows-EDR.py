@@ -1,7 +1,6 @@
 import platform 
 import hashlib
 import time
-import pathlib
 
 
 system = platform.system()
@@ -31,13 +30,13 @@ with open("AV-TEST-NOT-DANGEROUS.txt", "wb") as file:
     file.write(eicar_str.encode("ascii"))
 print("EICAR-fil skapad")
 
-# Create the EICAR file
+
 with open("AV-TEST-NOT-DANGEROUS.txt", "wb") as file:
     file.write(eicar_str.encode("ascii"))
 
 print("EICAR-fil skapad")
 
-# Read the EICAR file
+
 try:
     with open("AV-TEST-NOT-DANGEROUS.txt", "rb") as file:
         file.read()
