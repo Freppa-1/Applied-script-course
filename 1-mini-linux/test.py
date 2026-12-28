@@ -3,7 +3,6 @@ import subprocess
 import getpass
 import platform
 from datetime import datetime
-import os 
 
 #Banner i början av skriptet
 def print_banner():
@@ -84,27 +83,27 @@ print_section("Uptime", ["uptime"])
 print_section("Sökväg för denna process", ["printenv", "PATH"])
 print_section("Lösenord status", ["passwd", "-S"])
 
-try:
-    print_section("Hashed passwords", ["cat", "/etc/shadow"])
-except PermissionError:
-    print_section("Sudoers", ["sudo", "cat", "/etc/sudoers"])
-except Exception as e:
-    print(f"Error att hämta hashade lösenord: {e}")
+# Hashade lösenord och sudoers kräver root; print_section rapporterar felet
+# kontrollerat om vi kör som vanlig användare.
+print_section("Hashed passwords", ["cat", "/etc/shadow"])
+print_section("Sudoers", ["cat", "/etc/sudoers"])
 
-try:
-    print_section("Sudoers", ["cat", "/etc/sudoers"])
-except PermissionError:
-    print_section("Sudoers", ["sudo", "cat", "/etc/sudoers"])
-except Exception as e:
-    print(f"Error att hämta sudoers: {e}")
+# --- Bonus 1 (LinPEAS): lokal privilege-escalation-enumeration -------------
+# Två läsande kontroller hämtade från LinPEAS (peass-ng/PEASS-ng, linpeas.sh).
+# Körs som vanlig användare, utan sudo, och ändrar inget på systemet.
+#
+# 1) SUID-binärer. LinPEAS listar filer med SUID-biten satt eftersom en
+#    felkonfigurerad SUID-binär kan ge privilege escalation.
+#    Källa: linpeas.sh -> avsnittet "SUID - Check easy privesc, exploits and write perms".
+print_section(
+    "SUID-binärer (potentiell privesc)",
+    ["bash", "-c", "find / -perm -4000 -type f 2>/dev/null"],
+)
 
-#Rensar bash loggar i ./bash_history och minnet
-
-subprocess.run("cat /dev/null > ~/.bash_history && history -c", shell=True, executable="/bin/bash",)
-os._exit(0)
-subprocess.run("cat ~/.bash_history", shell=True)
-print_section("Bash history", ["cat", "~/.bash_history"])
-print_section("History cleared", ["echo", "Bash history cleared."])
-
-
-
+# 2) Världsskrivbara kataloger. LinPEAS flaggar skrivbara sökvägar eftersom de
+#    kan möjliggöra manipulation av filer, cron-jobb eller PATH-kapning.
+#    Källa: linpeas.sh -> avsnittet "Interesting writable files/folders".
+print_section(
+    "Världsskrivbara kataloger (potentiell privesc)",
+    ["bash", "-c", "find / -path /proc -prune -o -type d -perm -0002 -print 2>/dev/null"],
+)

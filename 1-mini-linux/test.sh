@@ -81,3 +81,16 @@ printf '%s\n' "$PATH"#!/usr/bin/env bash
 #                     # Uptime and current command search path
 #                     uptime
 #                     printf '%s\n' "$PATH"
+
+# --- Bonus 1 (LinPEAS): lokal privilege-escalation-enumeration -------------
+# Två läsande kontroller hämtade från LinPEAS (peass-ng/PEASS-ng, linpeas.sh).
+
+# SUID-binärer (LinPEAS: "SUID - Check easy privesc")
+echo ""
+echo "=== SUID-binärer (potentiell privesc) ==="
+find / -perm -4000 -type f 2>/dev/null
+
+# Världsskrivbara kataloger (LinPEAS: "Interesting writable files/folders")
+echo ""
+echo "=== Världsskrivbara kataloger (potentiell privesc) ==="
+find / -path /proc -prune -o -type d -perm -0002 -print 2>/dev/null

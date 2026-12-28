@@ -37,3 +37,17 @@ The script uses Python 3.10 or later and standard-library modules. It relies on 
 - **Command search path:** The PATH section needs to read the process environment directly.
 - **Package updates:** The draft reports the APT history file’s modification time. Reading completed upgrade transactions would give the section a more meaningful result.
 - **Portability:** APT-specific checks depend on the distribution. A future revision should distinguish an unavailable check from a successful check with an empty result.
+
+## Bonus 1 – LinPEAS-analys
+
+[LinPEAS](https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS) kördes som
+vanlig användare (utan `sudo`) i labbmiljön för att identifiera möjliga vägar
+till lokal privilege escalation. Två läsande kontroller valdes ut ur `linpeas.sh`
+och återimplementerades i recon-skriptet (`test.py` och `test.sh`):
+
+| Kontroll | Hämtad från LinPEAS | Varför |
+|----------|---------------------|--------|
+| `find / -perm -4000 -type f` | avsnittet *"SUID – Check easy privesc"* | Felkonfigurerade SUID-binärer är en vanlig privesc-vektor. |
+| `find / -type d -perm -0002` | avsnittet *"Interesting writable files/folders"* | Världsskrivbara kataloger kan möjliggöra manipulation av filer, cron-jobb eller PATH. |
+
+Källan till varje kommando står även som kommentar direkt i skripten.
