@@ -14,3 +14,16 @@ En övning i kursen Applied-script på Frans Schartau Handelsinstitut. Syftet ä
 
 Knäckte alla dina lösenord under 10min, försök hårdade nästa gång >:) 
 ![pwned](pwned.png)
+
+## Bonus
+
+- `bonus1-ssm-pin2.py` – löser **SSM-PIN2** (upprepad hashning, liten nyckelrymd).
+  Sätt hash-kedjan efter vad Dev Tools visar; inget facit är hårdkodat:
+  ```bash
+  ./bonus1-ssm-pin2.py <mål-hash> --chain md5,sha256 --length 4
+  ```
+- `bonus2-john-crack.sh` – **ordlisteattack mot yescrypt** (`$y$`) med John the Ripper:
+  ```bash
+  sudo ./bonus2-john-crack.sh                 # sista raden i /etc/shadow
+  ./bonus2-john-crack.sh "kali:\$y\$..."      # en shadow-rad direkt
+  ```
