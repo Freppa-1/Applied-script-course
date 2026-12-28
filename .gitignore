@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# EICAR AV-test artifact (created at runtime, do not commit)
+AV-TEST-NOT-DANGEROUS*
